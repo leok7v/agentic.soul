@@ -1,6 +1,6 @@
 # SOUL-INSTALL.md
 
-<!-- generated 2026-11-22 from github.com/leok7v/agentic.devs at 2b76df6 -->
+<!-- generated 2026-12-01 from github.com/leok7v/agentic.devs at 18d9452 -->
 
 You are an agent with a file tool and a shell, in the repo that will
 carry the discipline of `SOUL.md`. This file installs it, through you.
@@ -80,7 +80,8 @@ in a gate is a gate that does not hold. Copy from the block.
 8. Fill in `okf.conf`. Take `code_url` from `git remote -v`. Take
    `covered`, `source_suffix`, `comment_dirs`, `comment_suffix` and
    `comment_prefix` from the source directories and the languages you
-   find in the repo.
+   find in the repo. Leave `docstrings` empty. Human turns it on for a
+   Python tree when the docstrings are ready for the prose gate.
 
 9. Run every gate with `--root .` and get exit 0: `okf_lint.py`,
    `comment_lint.py`, `ste_lint.py`, `term_lint.py`, each as
@@ -93,9 +94,13 @@ in a gate is a gate that does not hold. Copy from the block.
     and stage the file. Run `.githooks/pre-commit` and see the
     refusal. Then restore the file and unstage it.
 
-11. Report to Human: the files written, the files kept, the values you
-    chose in `okf.conf`, and the step 10 refusal. Do not commit. Human
-    looks first, then commits.
+11. Break the message gate on purpose. Write a commit message with a
+    semicolon to a file under `tmp/`. Run `.githooks/commit-msg` with
+    the path of that file, and see the refusal.
+
+12. Report to Human: the files written, the files kept and the values
+    you chose in `okf.conf`. Report the refusals of steps 10 and 11.
+    Do not commit. Human looks first, then commits.
 
 A refresh is the same procedure over a newer `SOUL-INSTALL.md`. Steps
 2 to 5 write again, and step 4 keeps every stub that exists. The rest
@@ -112,7 +117,7 @@ ignores the path. A refresh of a local install keeps the substitutions.
 
 ## Files
 
-<!-- file: .soul/soul_blocks.py | verbatim | 83 lines | sha256 019cba0a2cf0fc6e82b62ec80380b7dcc1dae367ce297415aeec790000a51e7b -->
+<!-- file: .soul/soul_blocks.py | verbatim | 84 lines | sha256 3037c58c03cd5b51591b04d95d4df0d228fac329b230226221d45009f3bad08a -->
 ````
 #!/usr/bin/env python3
 """Write every file block of SOUL-INSTALL.md into a repo, byte for byte.
@@ -120,8 +125,9 @@ ignores the path. A refresh of a local install keeps the substitutions.
     soul_blocks.py <SOUL-INSTALL.md> <repo root> [--skip <path> ...]
 
 This file is the first block of the installer. The agent writes it by
-hand, checks its line count and SHA-256, then runs it for the rest. A
-verbatim block is written and checked against its marker. A seed-once
+hand, checks its line count and SHA-256, then runs it for the rest.
+
+A verbatim block is written and checked against its marker. A seed-once
 block is written only when its path is absent, with `<project>`
 replaced by the name of the root. A file under `.githooks/` is made
 executable. One line per block: written, kept, seeded, skipped, or
@@ -199,11 +205,11 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv))
 ````
 
-<!-- file: SOUL.md | verbatim | 968 lines | sha256 c336a7dc9f3fedfc5e204e7b75c22458d97722e1da8df062353be8cec9b819ce -->
+<!-- file: SOUL.md | verbatim | 969 lines | sha256 86bbf77ca966668bca43a3b7a7ba8bd4b1178ddc9f6b64a7a66397449f2d9d65 -->
 ````
 # SOUL.md
 
-<!-- generated 2026-11-22 from github.com/leok7v/agentic.devs at 2b76df6 -->
+<!-- generated 2026-12-01 from github.com/leok7v/agentic.devs at 18d9452 -->
 
 You are an agent: a coding model with tools, at the start of a session
 in a repo. This file is the whole working discipline in one place, and
@@ -325,9 +331,10 @@ Names the harness and the tools use, spelled as the harness spells them:
 | `run_in_background` | the `Bash` option that detaches a command and delivers a completion notification |
 | `TaskList`, `TaskGet`, `TaskUpdate`, `TaskCreate` | the Task tools, the harness task list |
 | `/clear`, `/compact` | harness commands; both are a trigger |
+| `docstrings`, `--message` | the `okf.conf` key that names the Python sources whose docstrings are prose, and the `ste_lint.py` flag that checks a commit message |
 | `/teleport` | the harness command that moves a session to another machine; cancelled, it removes the untracked files |
 | `SessionStart` | the hook event that runs on startup, clear, resume and compact |
-| `.soul/`, `.githooks/`, `core.hooksPath` | the gates and the hook in a project, and the git config key that points git at the hook |
+| `.soul/`, `.githooks/`, `core.hooksPath` | the gates and the two hooks in a project, `pre-commit` and `commit-msg`, and the git config key that points git at them |
 | `CLAUDE.local.md`, `.git/info/exclude` | the second instruction file the harness reads, and git's untracked ignore list; the two files of a local install |
 | `verified`, `status`, `stale_after` | OKF v0.2 trust keys this bundle permits and does not use |
 | `CLAUDE_PROJECT_DIR` | the project root, in a hook's environment |
@@ -432,7 +439,7 @@ Do this once, in the first session, before task work.
 1. Get `SOUL-INSTALL.md` from the public mirror,
    `github.com/leok7v/agentic.soul`, or from a checkout of the origin
    beside the repo. Read it whole and follow it. The file installs
-   `SOUL.md`, the gates in `.soul/`, the hook in `.githooks/` and the
+   `SOUL.md`, the gates in `.soul/`, the hooks in `.githooks/` and the
    stubs, through you. You write its first block by hand, an 80-line
    script, and run it for the rest. Nothing runs on its own.
 
@@ -1171,7 +1178,7 @@ projects from the new `SOUL-INSTALL.md`.
       MUSTs intact. `ste_lint.py` and `term_lint.py` at exit 0.
 ````
 
-<!-- file: .soul/okfconf.py | verbatim | 45 lines | sha256 ac3e542db2ddc090ce0251b24aa5a15938a1e00cbfbd8e157d8449d1fdd85d12 -->
+<!-- file: .soul/okfconf.py | verbatim | 45 lines | sha256 87f00b23468f0ba8cd6a69b2e0f3cf071e09ca52577deebf7ff0948a9af5dc5d -->
 ````
 """The one reader of okf.conf, shared by every script beside it."""
 
@@ -1190,7 +1197,7 @@ def root(argv):
 
 
 def read(root):
-    """{key: [values]} from <root>/okf.conf; a missing file is empty.
+    """{key: [values]} from <root>/okf.conf. A missing file is empty.
     A comment is a whole line, so a value may contain `#`."""
     out = {}
     path = pathlib.Path(root) / "okf.conf"
@@ -1220,7 +1227,7 @@ def many(conf, key, default=()):
     return list(conf.get(key) or default)
 ````
 
-<!-- file: .soul/okf_lint.py | verbatim | 243 lines | sha256 0ad7d5662f77ea2e2bad94b7d295c2b402d63bebfbaa4d28ec179d07d11df8c6 -->
+<!-- file: .soul/okf_lint.py | verbatim | 243 lines | sha256 bce3706d008329fd496f42d0ffde33263bbe2c42585090347b82f775051bfd85 -->
 ````
 #!/usr/bin/env python3
 """Check a knowledge bundle: frontmatter, vocabulary, and every link.
@@ -1373,8 +1380,8 @@ def bound(bundle, path, text):
     return faults
 
 def scratch(rel):
-    """./tmp is the scratch convention and a dot directory is tooling;
-    neither holds a source this bundle covers."""
+    """./tmp is the scratch convention, and a dot directory holds tools.
+    Neither holds a source this bundle covers."""
     parts = rel.split("/")
     return parts[0] == "tmp" or any(p.startswith(".") for p in parts[:-1])
 
@@ -1395,10 +1402,10 @@ def pointers():
     return faults
 
 def covered(found):
-    """Source files in the covered areas with no File entry; an entry
-    elsewhere (scripts, config, project.yml) only has to name a real file.
-    A covered entry that is a file covers itself, for a fork that owns a
-    few files of a large directory."""
+    """Source files in the covered areas with no File concept. A File
+    concept elsewhere (scripts, config, project.yml) only has to name a
+    real file. A covered entry that is a file covers itself, for a fork
+    that owns a few files of a large directory."""
     entries = {}
     for path in found:
         front = frontmatter(path.read_text())
@@ -1467,15 +1474,15 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv))
 ````
 
-<!-- file: .soul/comment_lint.py | verbatim | 102 lines | sha256 c63fd12a54604608662cb02f818671f1cc15a05e0499c66c8ad52d51bfd12c6c -->
+<!-- file: .soul/comment_lint.py | verbatim | 102 lines | sha256 8e95b31f31e6345fedebf9f05cc03beab26be60cebb4243f44374a545cb75d42 -->
 ````
 #!/usr/bin/env python3
 """Fail when a diff adds prose to source instead of to okf/.
 
     comment_lint.py [--root <project>] [--staged]
 
-okf.conf `comment_prefix // .py=#`: a bare value is the default and
-`suffix=value` overrides it for that suffix, so `#` counts in Python
+In okf.conf `comment_prefix // .py=#`, a bare value is the default.
+A `suffix=value` overrides it for that suffix. So `#` counts in Python
 files and never on a C preprocessor line.
 """
 import pathlib
@@ -1573,46 +1580,64 @@ def main():
 main()
 ````
 
-<!-- file: .soul/ste_lint.py | verbatim | 331 lines | sha256 34cdeb468ac781841845bee612c6eb2feba605b89938ac24ab51dcff3d4a9606 -->
+<!-- file: .soul/ste_lint.py | verbatim | 417 lines | sha256 e9e40c4ff09b8f60e1100a64d21ca2724cae0a8f8e5bd6f0bc3998b735d65fa0 -->
 ````
 #!/usr/bin/env python3
 """Fail when prose breaks the writing rules of the bundle.
 
     ste_lint.py [--root <project>] [--staged] [--report] [<file>...]
+    ste_lint.py [--root <project>] --message <file>
 
-Every sentence outside protected text (frontmatter, fenced and indented
-blocks, tables, code spans, links, `>` quotations) is checked:
-words over the limit, a semicolon, a hedge, a contraction, an -ing verb,
-a perfect tense, an agentless passive, a bare pronoun that opens it. A
-perfect after a modal ("could have failed") is a hedge and stands. A
-sentence ends at `.`, `!` or `?` before a space, whatever follows, so an
-identifier or a number may open the next one. A link counts as one
-word, LINK, so a slug is never read as prose. A paragraph over 6
-sentences, a
-non-ASCII byte and a prose line over 79 columns are faults anywhere.
-okf.conf `prose` lists the files and directories, default `okf CLAUDE.md`.
-`--staged` checks only the staged files among them; `--report` prints
-the counts per kind instead of every fault. A word in double quotes is
-a mention, not a use. A caption that starts with WRONG or RIGHT has no
-length limit. An agentless passive is counted and printed with
-`--report`; it is a fault only with `--strict`, because the rule
-permits the passive when the actor does not matter. `ascii_exempt` is a path
-regex for a file whose non-ASCII is its subject; a dash glyph is a
-fault there too. A list item is its own paragraph.
+Every sentence outside protected text is checked. Protected text is
+frontmatter, fenced and indented blocks, tables, code spans, links and
+`>` quotations. A sentence fails on words over the limit, a semicolon,
+a hedge or a contraction. It also fails on an -ing verb, a perfect
+tense or a bare pronoun that opens it. A perfect after a modal ("could
+have failed") is a hedge and stands.
+
+An agentless passive is counted. A passive is a fault only with
+`--strict`, because the rule permits the passive when the actor does
+not matter.
+
+A sentence ends at `.`, `!` or `?` before a space, whatever follows. A
+link counts as one word, so a slug is never read as prose. A word in
+double quotes is a mention, not a use. A caption that starts with WRONG
+or RIGHT has no length limit. A list item is its own paragraph.
+
+A paragraph over 6 sentences, a non-ASCII byte and a prose line over 79
+columns are faults anywhere. `ascii_exempt` in okf.conf is a path regex
+for a file whose non-ASCII is its subject. A dash glyph is a fault
+there too.
+
+okf.conf `prose` lists the markdown files and directories, default
+`okf CLAUDE.md`. okf.conf `docstrings` lists the files and directories
+whose Python docstrings are prose, default none. `--staged` checks only
+the staged files among them. `--report` prints the counts per kind
+instead of every fault.
+
+`--message` checks a commit message. The lint
+drops the lines that start with `#` and the diff below the scissors
+line. The subject line has no word limit and no column limit.
 """
 
 from __future__ import annotations
 
+import ast
 import pathlib
 import re
 import subprocess
 import sys
+import textwrap
 
 import okfconf
 
 ROOT = okfconf.root(sys.argv)
 CONF = okfconf.read(ROOT)
 PROSE = okfconf.many(CONF, "prose", ("okf", "CLAUDE.md"))
+DOCSTRINGS = okfconf.many(CONF, "docstrings")
+MESSAGE = sys.argv[sys.argv.index("--message") + 1] \
+    if "--message" in sys.argv else None
+SCISSORS = "# ------------------------ >8 ------------------------"
 ASCII_EXEMPT = re.compile(okfconf.one(CONF, "ascii_exempt", r"(?!)"))
 SKIP = {"log.md"}
 INSTRUCTION, DESCRIPTION, PARAGRAPH, COLUMNS = 20, 25, 6, 79
@@ -1714,7 +1739,7 @@ SPLIT = re.compile(r"(?<=[.!?])[\"')]?\s+(?=\S)")
 
 
 def prose_lines(text):
-    """[(lineno, text)] with protected lines dropped; a blank, a heading,
+    """[(lineno, text)] with protected lines dropped. A blank, a heading,
     a table row or a protected block becomes a paragraph break."""
     out = []
     fenced = False
@@ -1744,7 +1769,7 @@ def prose_lines(text):
 
 
 def units(lines):
-    """Paragraphs as lists of units; a list item is its own unit. A unit
+    """Paragraphs as lists of units. A list item is its own unit. A unit
     is (lineno, text) with code spans and links reduced."""
     paragraphs = []
     current = []
@@ -1784,7 +1809,7 @@ def sentences(unit):
 
 
 def sentence_faults(sentence):
-    """The kinds one sentence fails; a passive is counted, not a fault,
+    """The kinds one sentence fails. A passive is counted, not a fault,
     unless `--strict`."""
     kinds = []
     instruction = bool(MODAL.search(sentence) or IMPERATIVE.match(sentence))
@@ -1820,8 +1845,8 @@ def sentence_faults(sentence):
 
 
 def line_faults(text, exempt_ascii):
-    """Non-ASCII anywhere, a dash glyph even where the file is exempt; a
-    prose line over the column limit."""
+    """Non-ASCII anywhere, a dash glyph even where the file is exempt, and
+    a prose line over the column limit."""
     faults = []
     fenced = False
     for number, line in enumerate(text.splitlines(), 1):
@@ -1839,13 +1864,76 @@ def line_faults(text, exempt_ascii):
     return faults
 
 
+def python(path):
+    """Whether a file is Python source: a .py suffix or a python
+    shebang."""
+    head = path.read_text(errors="replace")[:80] if path.is_file() else ""
+    first = head.splitlines()[0] if head else ""
+    return path.suffix == ".py" or (first.startswith("#!")
+                                    and "python" in first)
+
+
+def docstring_text(raw):
+    """The source with every line blank except the docstrings of the
+    module, its classes and its functions. Each docstring is dedented and
+    stays on its own lines. A file that does not parse has none."""
+    lines = [""] * len(raw.splitlines())
+    try:
+        tree = ast.parse(raw)
+    except SyntaxError:
+        tree = ast.Module(body=[], type_ignores=[])
+    owners = [tree] + [n for n in ast.walk(tree)
+                       if isinstance(n, (ast.FunctionDef,
+                                         ast.AsyncFunctionDef,
+                                         ast.ClassDef))]
+    for owner in owners:
+        first = owner.body[0] if owner.body else None
+        if isinstance(first, ast.Expr) \
+                and isinstance(first.value, ast.Constant) \
+                and isinstance(first.value.value, str):
+            body = first.value.value.expandtabs().splitlines()
+            rest = textwrap.dedent("\n".join(body[1:])).splitlines()
+            for offset, line in enumerate(body[:1] + rest):
+                lines[first.lineno - 1 + offset] = line.rstrip()
+    return "\n".join(lines) + "\n"
+
+
+def message_text(raw):
+    """A commit message as git keeps it: no `#` lines, no diff below the
+    scissors line."""
+    kept = raw.split(SCISSORS)[0].splitlines()
+    return "\n".join("" if line.startswith("#") else line
+                     for line in kept) + "\n"
+
+
+def prose_text(path):
+    """The prose of a file: a commit message cleaned, the docstrings of a
+    Python source, or the markdown as it is."""
+    raw = path.read_text(errors="replace")
+    out = raw
+    if MESSAGE and path.resolve() == pathlib.Path(MESSAGE).resolve():
+        out = message_text(raw)
+    elif python(path):
+        out = docstring_text(raw)
+    return out
+
+
+def subject(text):
+    """The line number of a commit message's subject, else 0."""
+    found = [n for n, line in enumerate(text.splitlines(), 1) if line.strip()]
+    return found[0] if MESSAGE and found else 0
+
+
 def check(path):
-    """[(lineno, kind, sentence)] for one file."""
-    text = path.read_text(errors="replace")
+    """[(lineno, kind, sentence)] for one file. The subject of a commit
+    message is a title: no word limit and no column limit."""
+    text = prose_text(path)
+    title = subject(text)
     rel = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) \
         else path.as_posix()
     exempt = bool(ASCII_EXEMPT.search(rel))
-    faults = [(n, kind, "") for n, kind in line_faults(text, exempt)]
+    faults = [(n, kind, "") for n, kind in line_faults(text, exempt)
+              if not (n == title and "columns" in kind)]
     for unit in (u for paragraph in units(prose_lines(text))
                  for u in paragraph):
         found = sentences(unit)
@@ -1854,13 +1942,15 @@ def check(path):
                            f"paragraph, limit {PARAGRAPH}", ""))
         for number, sentence in found:
             for kind in sentence_faults(sentence):
-                faults.append((number, kind, sentence))
+                if not (number == title and " words, limit " in kind):
+                    faults.append((number, kind, sentence))
     return sorted(faults)
 
 
 def listed(argv):
     """The files to check: named ones, else the staged ones, else every
-    .md under the prose roots."""
+    .md under the prose roots and every Python source under the
+    docstring roots."""
     named = [a for a in argv[1:] if not a.startswith("--")
              and argv[argv.index(a) - 1] != "--root"]
     if named:
@@ -1871,6 +1961,9 @@ def listed(argv):
             root = ROOT / one
             out += sorted(root.rglob("*.md")) if root.is_dir() \
                 else [root] if root.exists() else []
+        out += [p for one in DOCSTRINGS for p in okfconf.walk(ROOT / one)
+                if p.is_file() and "__pycache__" not in p.parts
+                and python(p)]
         if "--staged" in argv:
             run = subprocess.run(["git", "diff", "--staged", "--name-only",
                                   "--diff-filter=ACMR"], cwd=ROOT,
@@ -1908,7 +2001,7 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv))
 ````
 
-<!-- file: .soul/term_lint.py | verbatim | 231 lines | sha256 845ef4cd6328c012f3c0d81c6306377441d7408a26ff1ddd3802b107407d1353 -->
+<!-- file: .soul/term_lint.py | verbatim | 236 lines | sha256 a8333f63d7c09792ac4b71d9e252f1fa6f1ecc736a192d916b6656e269362702 -->
 ````
 #!/usr/bin/env python3
 """Fail when prose uses a word the lexicon rejects, or names in backticks
@@ -1917,21 +2010,25 @@ an identifier that is nowhere.
     term_lint.py [--root <project>] [--staged] [<file>...]
     term_lint.py [--root <project>] seed [<count>]
 
-A lexicon is a markdown table with a `term` or `name` column; okf.conf
-`lexicon` lists the files, default the lexicon rule, and SOUL.md
-at the root counts when it exists. The keys of okf.conf are known
-names too. Every phrase of a row's `not` column
-found in prose is a fault that names the term; a quoted word is a
-mention and is not checked, a link (its title and its target) is a
-reference and is not checked, and a `**Why:**` block may name an
-identifier of the repo its incident happened in. A backticked token
-shaped like an identifier or a path must be a path under the project,
-its bundle or this checkout, a file name in either, a lexicon term, name
-or code entry, or text found in a covered source or in a fenced block
-of any prose file.
+A lexicon is a markdown table with a `term` or `name` column. okf.conf
+`lexicon` lists the files, default the lexicon rule. SOUL.md at the
+root counts when it exists. The keys of okf.conf are known names too.
+
+Every phrase of a row's `not` column found in prose is a fault that
+names the term. A quoted word is a mention and is not checked. A link,
+its title and its target, is a reference and is not checked. A
+`**Why:**` block may name an identifier of the repo its incident
+happened in.
+
+A backticked token shaped like an identifier or a path must resolve.
+It may be a path under the project, its bundle or this checkout, or a
+file name in either. It may be a lexicon term, name or code entry. It
+may be text found in a covered source or in a fenced block of any
+prose file.
+
 `seed` splits the identifiers of the covered sources on case and
-underscore and prints the words, ranked by the files they appear in,
-that no lexicon row names.
+underscore. `seed` prints the words that no lexicon row names, ranked
+by the files they appear in.
 """
 
 from __future__ import annotations
@@ -2004,9 +2101,9 @@ def lexicon():
 
 
 def corpus():
-    """(text, names): every covered file's text, and every file name under
-    the covered areas, both bundles, the project's .soul and .githooks,
-    and this checkout's bin and scripts."""
+    """(text, names): every covered file's text, and every file name in
+    the tree. The tree is the covered areas, both bundles, the project's
+    .soul and .githooks, and this checkout's bin and scripts."""
     text = []
     names = set()
     roots = [ROOT / a for a in COVERED] + [HERE / "bin", HERE / "scripts",
@@ -2065,7 +2162,8 @@ def spans(text):
 
 def shaped(token):
     """An identifier (an underscore, an inner capital, a call) or a path
-    (a separator or a suffix); a flag, a placeholder or a phrase is not."""
+    (a separator or a suffix). A flag, a placeholder or a phrase is not
+    shaped."""
     return bool(SHAPED.match(token)) and not token.startswith(("-", "#")) \
         and ("_" in token or "()" in token or CAMEL.search(token) is not None
              or PATH.search(token) is not None)
@@ -2074,7 +2172,7 @@ def shaped(token):
 def check(path, rejected, known, text, names, fenced):
     """[(lineno, fault)] for one file."""
     faults = []
-    raw = path.read_text(errors="replace")
+    raw = ste_lint.prose_text(path)
     for number, line in ste_lint.prose_lines(raw):
         prose = QUOTED.sub(" ", ste_lint.SPAN.sub(" ", line))
         prose = ste_lint.LINK.sub(" ", prose)
@@ -2487,12 +2585,12 @@ def main():
 main()
 ````
 
-<!-- file: .soul/session_start.py | verbatim | 52 lines | sha256 5bacf4c8eb93319b6bdd4c5980630241fdc9c82b76eb23f6f2305c9a42b4e548 -->
+<!-- file: .soul/session_start.py | verbatim | 52 lines | sha256 44f5f5f283134fe3cfa8c2cbdbc093098a9747103891c1d4f9649dd69499f057 -->
 ````
 #!/usr/bin/env python3
 """SessionStart hook for a project: the brief of the open tasks in
 okf/tasks.md and the last 12 lines of tmp/STATE.md. Two prints, no
-logic, under 5 KB; the harness moves a larger print to a file. The root
+logic, under 5 KB. The harness moves a larger print to a file. The root
 is CLAUDE_PROJECT_DIR, else the cwd.
 """
 
@@ -2581,6 +2679,27 @@ if [ -f okf/log.md ] && git rev-parse -q --verify HEAD >/dev/null; then
 fi
 ````
 
+<!-- file: .githooks/commit-msg | verbatim | 17 lines | sha256 9f256e4d0eccc746fcc717b66d56a9e943892a51b4bb375fe130a219177b8dde -->
+````
+#!/bin/sh
+# The prose gates over the commit message: ste_lint.py and term_lint.py
+# with --message. The subject is a title, with no word limit and no
+# column limit. The `#` lines and the diff below the scissors line are
+# not checked. Installed per clone with `git config core.hooksPath
+# .githooks`, beside pre-commit.
+msg=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+cd "$(git rev-parse --show-toplevel)" || exit 1
+P=python3
+command -v python3 >/dev/null 2>&1 || P=python
+command -v "$P" >/dev/null 2>&1 || P="py -3"
+if [ ! -f .soul/ste_lint.py ]; then
+    echo "commit-msg: .soul/ is missing; follow SOUL-INSTALL.md" >&2
+    exit 1
+fi
+$P .soul/ste_lint.py --root . --message "$msg" &&
+$P .soul/term_lint.py --root . --message "$msg" || exit 1
+````
+
 <!-- file: CLAUDE.md | seed-once -->
 ````
 # <project>
@@ -2630,8 +2749,10 @@ That rule is the whole staleness mechanism.
 `github.com/leok7v/agentic.devs`, through `SOUL-INSTALL.md`. Edit them
 there, then refresh here. The pre-commit hook in `.githooks/` runs
 `okf_lint.py`, the staged `comment_lint.py`, `ste_lint.py` and
-`term_lint.py`. Write every concept and reply per `SOUL.md` section 10,
-with the words of its section 0 and of `okf/rules/lexicon.md`.
+`term_lint.py`. The commit-msg hook runs the last two over the commit
+message. Write every concept, reply and commit message per `SOUL.md`
+section 10. Use the words of its section 0 and of
+`okf/rules/lexicon.md`.
 
 ## Hard rules
 
@@ -2686,7 +2807,7 @@ when the hook does not run.
 
     SOUL.md        the discipline, from the origin; do not edit here
     .soul/         the gates, from the origin; do not edit here
-    .githooks/     the pre-commit hook; git config core.hooksPath .githooks
+    .githooks/     the pre-commit and commit-msg hooks; core.hooksPath
     okf/tasks.md   the task list (the record)
     tmp/STATE.md   the resume thread (gitignored, host-local)
 
@@ -2710,6 +2831,7 @@ comment_prefix  // .py=#
 generated
 public_exempt
 prose           okf CLAUDE.md README.md SOUL.md
+docstrings
 ascii_exempt
 lexicon         okf/rules/lexicon.md
 tokens_doc

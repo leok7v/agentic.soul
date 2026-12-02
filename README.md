@@ -67,7 +67,8 @@ an hour that way.
   trigger, about 12k tokens, and that cost is planned.
 - `.soul/` with the block writer, the gates and the two context tools,
   Python 3 only.
-- `.githooks/pre-commit`, and `core.hooksPath` set to it.
+- `.githooks/` with the `pre-commit` and `commit-msg` hooks, and
+  `core.hooksPath` set to it.
 - `CLAUDE.md` with the session-start, bundle, hard-rules, comments and
   task sections between `<!-- soul -->` markers. A new repo gets a
   stub, an existing file keeps its text.
@@ -82,12 +83,14 @@ an hour that way.
 
       sh -c 'f="${CLAUDE_PROJECT_DIR:-.}/.soul/session_start.py"; [ -f "$f" ] && exec python3 "$f"; exit 0'
 
-Then every commit runs four gates, and a commit is refused on:
+Then every commit runs the gates, and a commit is refused on:
 
 - an added comment line in a covered source
 - a prose fault
 - a term the lexicon rejects
-- a bundle that is not well formed.
+- a bundle that is not well formed
+- a prose fault in the commit message, its subject exempt from the
+  word limit.
 
 Rationale and measurements go into `okf/`, not into comments.
 

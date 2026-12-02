@@ -1,6 +1,6 @@
 # SOUL.md
 
-<!-- generated 2026-11-22 from github.com/leok7v/agentic.devs at 2b76df6 -->
+<!-- generated 2026-12-01 from github.com/leok7v/agentic.devs at 18d9452 -->
 
 You are an agent: a coding model with tools, at the start of a session
 in a repo. This file is the whole working discipline in one place, and
@@ -122,9 +122,10 @@ Names the harness and the tools use, spelled as the harness spells them:
 | `run_in_background` | the `Bash` option that detaches a command and delivers a completion notification |
 | `TaskList`, `TaskGet`, `TaskUpdate`, `TaskCreate` | the Task tools, the harness task list |
 | `/clear`, `/compact` | harness commands; both are a trigger |
+| `docstrings`, `--message` | the `okf.conf` key that names the Python sources whose docstrings are prose, and the `ste_lint.py` flag that checks a commit message |
 | `/teleport` | the harness command that moves a session to another machine; cancelled, it removes the untracked files |
 | `SessionStart` | the hook event that runs on startup, clear, resume and compact |
-| `.soul/`, `.githooks/`, `core.hooksPath` | the gates and the hook in a project, and the git config key that points git at the hook |
+| `.soul/`, `.githooks/`, `core.hooksPath` | the gates and the two hooks in a project, `pre-commit` and `commit-msg`, and the git config key that points git at them |
 | `CLAUDE.local.md`, `.git/info/exclude` | the second instruction file the harness reads, and git's untracked ignore list; the two files of a local install |
 | `verified`, `status`, `stale_after` | OKF v0.2 trust keys this bundle permits and does not use |
 | `CLAUDE_PROJECT_DIR` | the project root, in a hook's environment |
@@ -229,7 +230,7 @@ Do this once, in the first session, before task work.
 1. Get `SOUL-INSTALL.md` from the public mirror,
    `github.com/leok7v/agentic.soul`, or from a checkout of the origin
    beside the repo. Read it whole and follow it. The file installs
-   `SOUL.md`, the gates in `.soul/`, the hook in `.githooks/` and the
+   `SOUL.md`, the gates in `.soul/`, the hooks in `.githooks/` and the
    stubs, through you. You write its first block by hand, an 80-line
    script, and run it for the rest. Nothing runs on its own.
 
