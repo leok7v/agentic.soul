@@ -1,6 +1,6 @@
 # SOUL-INSTALL.md
 
-<!-- generated 2026-12-01 from github.com/leok7v/agentic.devs at 18d9452 -->
+<!-- generated 2026-12-02 from github.com/leok7v/agentic.devs at f71dc9f -->
 
 You are an agent with a file tool and a shell, in the repo that will
 carry the discipline of `SOUL.md`. This file installs it, through you.
@@ -205,11 +205,11 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv))
 ````
 
-<!-- file: SOUL.md | verbatim | 969 lines | sha256 86bbf77ca966668bca43a3b7a7ba8bd4b1178ddc9f6b64a7a66397449f2d9d65 -->
+<!-- file: SOUL.md | verbatim | 969 lines | sha256 ff0f48447aa16693d5ffda9e051b12dc82d05eed271c0bb2d5b0407da0075dd7 -->
 ````
 # SOUL.md
 
-<!-- generated 2026-12-01 from github.com/leok7v/agentic.devs at 18d9452 -->
+<!-- generated 2026-12-02 from github.com/leok7v/agentic.devs at f71dc9f -->
 
 You are an agent: a coding model with tools, at the start of a session
 in a repo. This file is the whole working discipline in one place, and
@@ -2241,7 +2241,7 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv))
 ````
 
-<!-- file: .soul/ctx_cost.py | verbatim | 196 lines | sha256 7104b132471efa67c9e9a9a61a398b2f621f92939041abf734a3fbb6dc6e6c3f -->
+<!-- file: .soul/ctx_cost.py | verbatim | 196 lines | sha256 e847d4be94c6c27887bde749abd491dbc8eb3f8c3cb2f3bcdfc9271fc206dfc9 -->
 ````
 #!/usr/bin/env python3
 """Tokens per source file, measured from a session transcript.
@@ -2381,7 +2381,7 @@ def current_tiers(text):
 
 def table(measured, ratio, tiers):
     lines = [BEGIN, "",
-             f"Estimates (`~`) are chars / {ratio:.2f}; a bare count was",
+             f"Estimates (`~`) are chars / {ratio:.2f}. A bare count was",
              "measured from a transcript. Sizes include the Read tool's",
              "line prefix.", "",
              "| tier | tokens | lines | file |",

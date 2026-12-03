@@ -1,6 +1,6 @@
 # SOUL.md
 
-<!-- generated 2026-12-01 from github.com/leok7v/agentic.devs at 18d9452 -->
+<!-- generated 2026-12-02 from github.com/leok7v/agentic.devs at f71dc9f -->
 
 You are an agent: a coding model with tools, at the start of a session
 in a repo. This file is the whole working discipline in one place, and
